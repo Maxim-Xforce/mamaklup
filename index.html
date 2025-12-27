@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ma'ruf Nadif - DKV Student 🚀</title>
+
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        body{
+            font-family:"Poppins",sans-serif;
+            min-height:100vh;
+            overflow-x:hidden;
+            color:#ecf0f1;
+            background:radial-gradient(circle at top,#4b6cb7 0%,#182848 45%,#000 100%);
+            position:relative;
+        }
+
+        body::before{
+            content:"";
+            position:fixed;
+            inset:0;
+            background-image:
+                radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.4),transparent),
+                radial-gradient(1.5px 1.5px at 80% 20%,rgba(255,255,255,.35),transparent),
+                radial-gradient(2px 2px at 60% 80%,rgba(255,255,255,.4),transparent),
+                radial-gradient(1.5px 1.5px at 10% 80%,rgba(255,255,255,.35),transparent);
+            opacity:.7;
+            pointer-events:none;
+            z-index:0;
+        }
+
+        .galaxy-orb{
+            position:absolute;
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            background:radial-gradient(circle,rgba(0,255,255,.5),transparent 65%);
+            filter:blur(1px);
+            opacity:.55;
+            pointer-events:none;
+            animation:orbFloat 18s ease-in-out infinite alternate;
+            z-index:1;
+        }
+        .orb-right{top:10%;right:-40px;}
+        .orb-left{bottom:5%;left:-40px;}
+        @keyframes orbFloat{
+            0%{transform:translateY(0);}
+            100%{transform:translateY(-30px);}
+        }
+
+        .container{
+            max-width:1200px;
+            margin:0 auto;
+            padding:20px 15px 40px;
+            position:relative;
+            z-index:2;
+        }
+
+        .header{
+            text-align:center;
+            padding:60px 0 40px;
+            animation:fadeInUp 1.5s ease-out;
+        }
+
+        .profile-img{
+            width:190px;height:190px;border-radius:50%;
+            border:5px solid rgba(255,255,255,.85);
+            box-shadow:0 18px 40px rgba(0,0,0,.5);
+            object-fit:cover;
+            transition:all .4s ease;
+            cursor:pointer;
+            animation:float 3s ease-in-out infinite;
+        }
+        .profile-img:hover{
+            transform:scale(1.08) rotate(5deg);
+            box-shadow:0 26px 55px rgba(0,0,0,.7);
+        }
+
+        .name{
+            font-family:"Dancing Script",cursive;
+            font-size:3.6rem;
+            margin:20px 0 10px;
+            background:linear-gradient(90deg,#fff,#00fff0,#ffd700);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .tagline{font-size:1.1rem;color:#bdc3c7;}
+
+        .contact-links{
+            display:flex;flex-wrap:wrap;justify-content:center;
+            gap:12px;margin-top:22px;
+        }
+        .contact-links a{
+            display:inline-flex;align-items:center;gap:8px;
+            padding:10px 20px;border-radius:999px;
+            background:linear-gradient(135deg,#00c9ff,#92fe9d);
+            color:#000;text-decoration:none;font-weight:600;
+            font-size:.95rem;
+            box-shadow:0 10px 25px rgba(0,0,0,.4);
+            transition:transform .25s ease,box-shadow .25s ease;
+        }
+        .contact-links a:hover{
+            transform:translateY(-4px);
+            box-shadow:0 16px 35px rgba(0,0,0,.6);
+        }
+
+        .section{
+            background:rgba(10,15,35,.9);
+            margin:25px 0;
+            padding:28px 22px;
+            border-radius:22px;
+            box-shadow:0 18px 40px rgba(0,0,0,.7);
+            border:1px solid rgba(255,255,255,.05);
+            position:relative;
+            overflow:hidden;
+        }
+        .section::before{
+            content:"";
+            position:absolute;
+            top:-40px;left:-40px;
+            width:140px;height:140px;
+            background:radial-gradient(circle,rgba(0,255,255,.28),transparent 60%);
+            opacity:.7;pointer-events:none;
+        }
+
+        .section h2{
+            text-align:center;
+            font-size:2.1rem;
+            margin-bottom:18px;
+            background:linear-gradient(90deg,#00fff0,#ffd700);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+        .section-subtitle{
+            text-align:center;
+            font-size:1.1rem;
+            margin-bottom:22px;
+            color:#dcdde1;
+        }
+
+        .scroll-reveal{opacity:0;transform:translateY(55px);transition:all .8s ease-out;}
+        .scroll-reveal.from-left{transform:translateX(-55px);}
+        .scroll-reveal.from-right{transform:translateX(55px);}
+        .scroll-reveal.reveal{opacity:1;transform:translateX(0) translateY(0);}
+
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:18px;
+        }
+
+        .card{
+            background:linear-gradient(145deg,#141b33,#050814);
+            border-radius:18px;
+            padding:20px 18px;
+            text-align:center;
+            border:1px solid rgba(255,255,255,.06);
+            box-shadow:0 12px 30px rgba(0,0,0,.7);
+            cursor:pointer;
+            transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+        }
+        .card:hover{
+            transform:translateY(-8px);
+            box-shadow:0 20px 40px rgba(0,0,0,.9);
+            border-color:rgba(0,255,255,.5);
+        }
+
+        .flip-card{perspective:1000px;height:210px;}
+        .flip-card-inner{
+            position:relative;width:100%;height:100%;
+            transform-style:preserve-3d;
+            transition:transform .6s ease;
+        }
+        .flip-card.flipped .flip-card-inner{transform:rotateY(180deg);}
+        .flip-card-front,.flip-card-back{
+            position:absolute;inset:0;border-radius:18px;
+            backface-visibility:hidden;
+            display:flex;flex-direction:column;
+            justify-content:center;align-items:center;
+            padding:14px;
+        }
+        .flip-card-front{background:transparent;}
+        .flip-card-back{
+            background:linear-gradient(135deg,#00c9ff,#92fe9d);
+            color:#000;font-weight:700;font-size:1.05rem;
+            transform:rotateY(180deg);
+        }
+
+        .card h3{font-size:1.15rem;margin:8px 0 5px;color:#ecf0f1;}
+        .card p{font-size:.9rem;color:#bdc3c7;}
+        .card img{
+            width:95px;height:95px;border-radius:50%;
+            object-fit:cover;border:3px solid #00fff0;margin-bottom:8px;
+        }
+
+        .anime-card{height:auto;cursor:default;}
+        .anime-title{
+            font-size:1.1rem;font-weight:600;
+            margin-bottom:10px;color:#00fff0;
+        }
+        .anime-pair{
+            display:flex;justify-content:center;
+            gap:14px;margin-top:8px;
+        }
+        .anime-person{
+            display:flex;flex-direction:column;
+            align-items:center;gap:6px;
+        }
+        .anime-person img{
+            width:72px;height:72px;border-radius:14px;
+            border:3px solid #ffd700;
+        }
+        .anime-person p{font-size:.85rem;}
+
+        .particles{
+            position:fixed;inset:0;
+            pointer-events:none;z-index:1;
+        }
+        .particle{
+            position:absolute;
+            width:4px;height:4px;
+            background:rgba(255,255,255,.7);
+            border-radius:50%;
+            animation:floatParticle 12s linear infinite;
+        }
+        @keyframes floatParticle{
+            0%{transform:translateY(100vh);opacity:0;}
+            10%{opacity:1;}
+            90%{opacity:1;}
+            100%{transform:translateY(-10vh);opacity:0;}
+        }
+
+        @keyframes fadeInUp{
+            from{opacity:0;transform:translateY(40px);}
+            to{opacity:1;transform:translateY(0);}
+        }
+        @keyframes float{
+            0%,100%{transform:translateY(0);}
+            50%{transform:translateY(-10px);}
+        }
+
+        @media(max-width:768px){
+            .name{font-size:2.7rem;}
+            .profile-img{width:150px;height:150px;}
+            .section{padding:22px 16px;}
+            .flip-card{height:200px;}
+            .anime-pair{gap:10px;}
+        }
+
+        .copyright{
+            text-align:center;
+            padding:24px 10px 30px;
+            font-size:.9rem;
+            color:#dcdde1;
+        }
+    </style>
+</head>
+<body>
+    <div class="galaxy-orb orb-right"></div>
+    <div class="galaxy-orb orb-left"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <div class="header">
+            <img src="https://files.catbox.moe/a0qm2w.jpg" alt="Ma'ruf Nadif" class="profile-img" id="profilePic" />
+            <h1 class="name">Ma'ruf Nadif ✨</h1>
+            <p class="tagline">SMK Informatika DKV | Wonosobo | Future CEO 🚀</p>
+
+            <div class="contact-links">
+                <a href="https://www.instagram.com/marufnadip?igsh=ZHQxdjJuc3hnamo4" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+                <a href="https://wa.me/6289527959919" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="https://www.tiktok.com/@laaamacxxx?_r=1&_t=ZS-92Y2RUgWPjT" target="_blank"><i class="fab fa-tiktok"></i> TikTok</a>
+                <a href="mailto:marufnadif123@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+            </div>
+        </div>
+
+        <!-- TENTANG SAYA -->
+        <div class="section scroll-reveal from-left">
+            <h2><i class="fas fa-user"></i> Tentang Saya</h2>
+            <div class="grid">
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-birthday-cake" style="font-size:2.6rem;color:#ffd700;"></i>
+                            <h3>8 April 2009 🎂</h3>
+                            <p>Tanggal lahir</p>
+                        </div>
+                        <div class="flip-card-back">Anak 2009, generasi emas! ✨</div>
+                    </div>
+                </div>
+
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-school" style="font-size:2.6rem;color:#00fff0;"></i>
+                            <h3>SMK Informatika</h3>
+                            <p>Jurusan DKV • Wonosobo</p>
+                        </div>
+                        <div class="flip-card-back">Design Graphic Vibes 🎨</div>
+                    </div>
+                </div>
+
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-briefcase" style="font-size:2.6rem;color:#ff9f43;"></i>
+                            <h3>CEO 💼</h3>
+                            <p>Cita-cita</p>
+                        </div>
+                        <div class="flip-card-back">Calon CEO masa depan 🚀</div>
+                    </div>
+                </div>
+
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-film" style="font-size:2.6rem;color:#e056fd;"></i>
+                            <h3>Drakor & Anime</h3>
+                            <p>Hobi nonton tiap hari 🎬</p>
+                        </div>
+                        <div class="flip-card-back">Drakor + Anime = sehidup semati 😎</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLACKPINK -->
+        <div class="section scroll-reveal from-right">
+            <h2>BLACKPINK 💖</h2>
+            <p class="section-subtitle">Favorite Group • Blackpink</p>
+            <div style="text-align:center;">
+                <img src="https://files.catbox.moe/17qg1v.jpg" alt="Kim Jennie" style="width:210px;height:210px;border-radius:22px;border:4px solid #ff9ff3;box-shadow:0 18px 40px rgba(0,0,0,.8);object-fit:cover;margin-bottom:12px;" />
+                <h3 style="font-size:1.4rem;margin-bottom:4px;">MY IDOL: Kim Jennie 🔥</h3>
+                <p style="font-size:.95rem;color:#dcdde1;">Rapper, visual, dan beatiful njir 💫</p>
+            </div>
+        </div>
+
+        <!-- DRAKOR -->
+        <div class="section scroll-reveal from-left">
+            <h2>Favorite Drakor 🚕</h2>
+            <p class="section-subtitle">TAXI DRIVER</p>
+            <div class="grid">
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://files.catbox.moe/n17s5y.jpg" alt="Kim Do-gi" />
+                            <h3>Kim Do-gi ⚡</h3>
+                            <p>Driver balas dendam guwanteng😍</p>
+                        </div>
+                        <div class="flip-card-back">Justice is coming! 👊</div>
+                    </div>
+                </div>
+
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://files.catbox.moe/1pfdvd.jpg" alt="Ahn Go Eun" />
+                            <h3>Ahn Go Eun 🌸</h3>
+                            <p>Hacker imut tapi mematikan</p>
+                        </div>
+                        <div class="flip-card-back">Girl hacker power 💻, iyalah pacar gue😝</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ANIME -->
+        <div class="section scroll-reveal from-right">
+            <h2>Favorite Anime 🎌</h2>
+            <p class="section-subtitle">Husbu & Waifu dari semesta anime</p>
+
+            <div class="grid">
+                <div class="card anime-card">
+                    <div class="anime-title">Naruto Shippuden 🌀</div>
+                    <div class="anime-pair">
+                        <div class="anime-person">
+                            <img src="https://files.catbox.moe/ge4w2y.jpg" alt="Uchiha Shisui" />
+                            <p><strong>Husbu:</strong><br />Uchiha Shisui 🔥</p>
+                        </div>
+                        <div class="anime-person">
+                            <img src="https://files.catbox.moe/c38m0s.jpg" alt="Hinata Hyuuga" />
+                            <p><strong>Waifu:</strong><br />Hinata Hyuuga 💕</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card anime-card">
+                    <div class="anime-title">Attack On Titan 🛡️</div>
+                    <div class="anime-pair">
+                        <div class="anime-person">
+                            <img src="https://files.catbox.moe/ez3ufx.jpg" alt="Jean Kirstein" />
+                            <p><strong>Husbu:</strong><br />Jean Kirstein ⚔️</p>
+                        </div>
+                        <div class="anime-person">
+                            <img src="https://files.catbox.moe/vibrw5.jpg" alt="Historia Reiss" />
+                            <p><strong>Waifu:</strong><br />Historia Reiss 👑</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card anime-card">
+                    <div class="anime-title">Demon Slayer 🗡️</div>
+                    <div class="anime-pair">
+                        <div class="anime-person">
+                            <img src="https://files.catbox.moe/63f87t.jpg" alt="Tomioka Giyu" />
+                            <p><strong>Husbu:</strong><br />Tomioka Giyu 🌊</p>
+                        </div>
+                        <div class="anime-person">
+                            <img src="https://files.catbox.moe/00yq6v.jpg" alt="Shinobu Kochou" />
+                            <p><strong>Waifu:</strong><br />Shinobu Kochou 🦋</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card anime-card">
+                    <div class="anime-title">Jujutsu Kaisen 🔮</div>
+                    <div class="anime-pair">
+                        <div class="anime-person">
+                            <img src="https://files.catbox.moe/69jjwa.jpg" alt="Gojo Satoru" />
+                            <p><strong>Husbu:</strong><br />Gojo Satoru 😎</p>
+                        </div>
+                        <div class="anime-person">
+                            <img src="https://files.catbox.moe/a4qmco.jpg" alt="Maki Zenin" />
+                            <p><strong>Waifu:</strong><br />Maki Zenin 💪</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ORGANISASI -->
+        <div class="section scroll-reveal from-left">
+            <h2>Organisasi 👥</h2>
+            <div class="grid">
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://files.catbox.moe/5nxiut.png" alt="Dumatesa Adventure" style="border-radius:16px;width:90px;height:90px;" />
+                            <h3>Dumatesa Adventure 🏕️</h3>
+                            <p>Jabatan: Water 💧</p>
+                        </div>
+                        <div class="flip-card-back">Damai Umat Manusia Lestari Alam Kita 🌲</div>
+                    </div>
+                </div>
+
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <img src="https://files.catbox.moe/sxgmnu.png" alt="Dewan Ambalan" style="border-radius:16px;width:90px;height:90px;" />
+                            <h3>Dewan Ambalan 📜</h3>
+                            <p>Jabatan: Kerani ✍️</p>
+                        </div>
+                        <div class="flip-card-back">Siap Evaluasi 😎</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GAMES -->
+        <div class="section scroll-reveal from-right">
+            <h2>Favorite Games 🎮</h2>
+            <div class="grid">
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-fire" style="font-size:2.4rem;color:#ff7675;"></i>
+                            <h3>Free Fire 🔥</h3>
+                            <p>ID: 2295624156<br />Shotgun & SMG</p>
+                        </div>
+                        <div class="flip-card-back">Mp5 & Sg2 dihati 💥😜</div>
+                    </div>
+                </div>
+
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-chess-rook" style="font-size:2.4rem;color:#00fff0;"></i>
+                            <h3>Magic Chess</h3>
+                            <p>User: мαχ ѕαтσяυ<br />fav Commander: Ling, Lunox</p>
+                        </div>
+                        <div class="flip-card-back">Strategi 200 IQ ♟️</div>
+                    </div>
+                </div>
+
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fab fa-roblox" style="font-size:2.4rem;color:#ff4757;"></i>
+                            <h3>Roblox 🤖</h3>
+                            <p>User: Sigakgakgenah<br />Alergi Ava Zepeto Njir 😏</p>
+                        </div>
+                        <div class="flip-card-back">PVB, 99 NITF, THE FORGE, TYCOON</div>
+                    </div>
+                </div>
+
+                <div class="card flip-card" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <i class="fas fa-crown" style="font-size:2.4rem;color:#ffd700;"></i>
+                            <h3>Mobile Legends</h3>
+                            <p>Mage • Advance Server<br />Odette, Kagura, Selena</p>
+                        </div>
+                        <div class="flip-card-back">Mage galaxy burst ✨</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="copyright">
+        &copy; 2025 Ma'ruf Nadif. Made with ❤️ by DKV Student.
+    </div>
+
+    <script>
+        // particles
+        function createParticle(){
+            const p=document.createElement("div");
+            p.className="particle";
+            p.style.left=Math.random()*100+"%";
+            p.style.animationDuration=10+Math.random()*6+"s";
+            document.getElementById("particles").appendChild(p);
+            setTimeout(()=>p.remove(),16000);
+        }
+        for(let i=0;i<18;i++){setTimeout(createParticle,i*600);}
+
+        // scroll reveal
+        const observer=new IntersectionObserver((entries)=>{
+            entries.forEach(entry=>{
+                if(entry.isIntersecting){entry.target.classList.add("reveal");}
+            });
+        },{threshold:0.15});
+        document.querySelectorAll(".scroll-reveal").forEach(el=>observer.observe(el));
+
+        // profile click
+        const profilePic=document.getElementById("profilePic");
+        profilePic.addEventListener("click",()=>{
+            profilePic.style.transition="transform 0.6s ease";
+            profilePic.style.transform="scale(1.1) rotate(360deg)";
+            setTimeout(()=>{profilePic.style.transform="";},650);
+        });
+    </script>
+</body>
+</html>
